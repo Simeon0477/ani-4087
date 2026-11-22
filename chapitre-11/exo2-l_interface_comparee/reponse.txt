@@ -1,0 +1,29 @@
+Le défaut neutre :
+Les douze méthodes SEUL_A de ma sortie n'existent que dans le backend du vrai casque, mais
+chacune a déjà un corps par défaut dans l'interface commune : par exemple GetVulkanRequirements
+y rend des exigences vides et true, et BindVulkan accepte tout sans rien faire. Une application
+écrite pour le casque peut donc appeler ces méthodes sur le simulateur : les appels réussissent
+et ne font rien, sans qu'il faille entourer chacun d'un test « suis-je sur le simulateur ? ».
+Elle tourne telle quelle, avec la même boucle sur les deux backends. Ce défaut n'est pas un
+mensonge : pour le simulateur, « aucune exigence graphique » et « rien à lier » sont les vraies
+réponses. Une méthode absente du simulateur ne lui manque donc pas : l'interface lui donne un
+comportement neutre.
+
+Les crochets de test :
+Les deux SEUL_B sont DebugSetHead et DebugPushSample. DebugSetHead pose la tête directement,
+et DebugPushSample injecte un échantillon de suivi daté, sans lire l'horloge. Ils servent aux
+tests : on impose la pose et l'instant, donc on obtient les mêmes nombres à chaque exécution et
+on peut comparer deux backends. Le vrai casque ne peut pas les offrir, parce que la pose de la
+tête vient des capteurs du casque et du runtime, et l'instant de l'horloge réelle : une
+application ne peut ni déplacer la tête de la personne, ni écrire un échantillon dans le suivi
+d'un casque. Seul un simulateur, qui fabrique lui-même la tête, peut l'accepter.
+
+L'image :
+Les SEUL_A qui touchent la carte graphique ou les images du casque sont GetVulkanRequirements,
+GetVulkanPhysicalDevice et BindVulkan pour la carte (le runtime impose ses extensions et dit
+quelle carte employer, avec la contrainte « session d'abord, périphérique ensuite »), puis
+CreateHmdSwapchains et SubmitEyes pour les images (les chaînes d'échange du casque, et la
+soumission des images des deux yeux). Le simulateur n'en a pas besoin : il n'y a pas de
+runtime qui impose une carte ou des extensions, et pas de compositeur à qui soumettre des
+images. L'application crée elle-même ses images, et le simulateur valide au lieu de composer.
+Leurs corps neutres suffisent donc.

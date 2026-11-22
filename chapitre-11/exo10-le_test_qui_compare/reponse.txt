@@ -1,0 +1,26 @@
+Ce qui varie :
+Si l'instant de chaque image venait de l'horloge, la colonne I changerait d'une exécution à
+l'autre. Deux exécutions ne démarrent jamais à la même heure, donc l'instant brut serait différent
+dès la première image. Et même compté depuis la première image, le rythme de l'horloge varie : dans
+l'exemple de mon exercice précédent sur le mode sans tête, l'instant relatif s'écarte de -78 ns à
+l'image 3 et de 667 ns à l'image 4. Le fichier ne serait donc jamais deux fois le même, alors que
+la pose, elle, ne varie pas : sans fenêtre, le simulateur ne lit aucune entrée.
+
+Le remède :
+Mon test ne lit jamais l'horloge ni une entrée. L'instant de l'image t vaut t × p, où p est la
+période scriptée, 1000000000 / 90 = 11111111 ns pour 90 Hz : la première image est à 11111111 ns,
+pas à 0, puis 22222222, 33333333 et 44444444. La tête est scriptée de la même façon : son lacet
+vaut (k0 + (t - 1) × dk) % 4, sa position en x vaut x + (t - 1) × vx, et les deux yeux sont placés
+à plus ou moins ipd / 2 le long de la droite de la tête, qui tourne avec le lacet. À l'image 2 par
+exemple, au lacet 1, la droite pointe vers -z : l'œil gauche est en (10, 1700, 32) et l'œil droit en
+(10, 1700, -32). Je lance mon programme deux fois sur 90 64 4 puis 0 1700 0 0 1 10, et les deux
+sorties sont identiques à l'octet.
+
+La preuve :
+Pour montrer que deux backends calculent la même chose, je donne aux deux la même pose scriptée et
+la même horloge scriptée, et je compare leurs sorties. Si les valeurs sont égales, les deux
+calculent la même chose. Comme mon fichier est identique à chaque exécution sur un même backend,
+une différence entre deux backends ne peut venir que de l'un d'eux, pas du bruit de l'horloge.
+Que le programme démarre, que l'image apparaisse et que rien ne plante ne prouve pas qu'une même
+application tourne sur les deux backends : seule une comparaison de nombres, sur une pose scriptée,
+le prouve.

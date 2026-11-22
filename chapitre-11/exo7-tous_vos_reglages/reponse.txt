@@ -1,0 +1,25 @@
+Le réglage fantôme :
+depthZeroToOne est déclaré avec sa valeur de départ, mais aucune ligne ne le lit : ma sortie le
+classe FANTOME. La personne qui le règle, par le code, un fichier ou un menu, croit changer la
+convention de profondeur de la scène. En réalité, il ne se passe rien : le champ change de valeur,
+mais personne n'en tient compte, et la profondeur reste ce qu'elle était. Rien ne le signale :
+pas d'erreur, pas de message. Le réglage trompe celui qui s'en sert, parce qu'il a l'air d'exister.
+
+La lecture cachée :
+openXrLoaderPath est un champ que la fonction des variables d'environnement peut poser, mais un
+backend lit en plus la variable NK_XR_OPENXR_LOADER lui-même, sans passer par le champ : c'est
+un GETENV, donc ma sortie le classe CACHE. Si un menu pose openXrLoaderPath, le backend ne le voit
+pas : il continue de lire la variable d'environnement. Le menu n'a aucun effet, ou la variable, si
+elle existe, l'emporte sur lui. Une personne qui porte un casque n'a pas de terminal pour changer
+une variable : le réglage qu'elle voit dans le menu ne commande donc pas ce qui se passe vraiment.
+
+Le menu :
+Une personne casque sur la tête pourrait changer cinq réglages sur neuf : renderScale, halfRate,
+submitDepthLayer, listExtensions et displayHz, classés MENU (MENU 5 SUR 9). Chacun est déclaré, lu
+par le code, et posé par le code ou par la fonction des variables d'environnement. Pour les quatre
+autres, il faut corriger ceci. depthZeroToOne (FANTOME) : faire lire le champ par le code, ou le
+supprimer. openXrLoaderPath (CACHE) : faire lire le champ par le backend au lieu de la variable,
+puisque les variables d'environnement n'entrent que par la fonction qui pose les champs.
+shotFrame (CACHE) : même remède, et créer le champ, puisqu'il n'est jamais déclaré dans mon relevé.
+syncCopyDiagnostic (CONSTANTE) : il est lu, mais ni le code ni l'environnement ne le posent ; il
+faut le rendre réglable par le code, ou accepter que ce soit une constante et le dire.
