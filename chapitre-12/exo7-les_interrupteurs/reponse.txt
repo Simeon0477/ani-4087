@@ -1,0 +1,27 @@
+Le classement :
+Avec tous les postes allumés, la carte met 6120 µs. Couper un poste seul rend, du plus cher au
+moins cher : post_traitement 1140 µs (environ 18,6 % du temps), ombres 410 µs (6,7 %),
+textures 230 µs (3,8 %), brouillard 30 µs (0,5 %) et instanciation -1220 µs (-19,9 %). Le
+total des coûts vaut 590 µs, et RESTE vaut 6120 - 590 = 5530 µs : environ 90 % du temps ne
+dépend d'aucun de ces interrupteurs. Le post-traitement est le poste le plus cher, et les ombres
+ne viennent qu'en deuxième position. Aucun classement n'est vrai en général : celui-ci vaut pour
+cette scène et cette résolution, et il se mesure en coupant un seul poste à la fois.
+
+La surprise :
+L'instanciation a un coût négatif : quand je la coupe, le temps passe de 6120 à 7340 µs, soit
+1220 µs de plus. Ce n'est pas une erreur de mesure : ce poste fait gagner du temps. Sans
+instanciation, les objets identiques sont soumis un par un, avec beaucoup plus d'ordres de
+dessin, alors que le chapitre le dit : le nombre d'ordres est le premier levier, et cent
+cubes instanciés coûtent un seul ordre. L'interrupteur ne mesure donc pas « ce que coûte
+l'instanciation », mais ce que coûte la scène sans elle. Le gain de 1220 µs est plus grand
+que tout le reste du classement.
+
+Ce qui dépend des pixels :
+Le coût qui grossirait si l'on montait la résolution est celui du post-traitement : un effet
+écran travaille sur chaque pixel de l'image, donc son coût suit le nombre de pixels (le
+chapitre le dit de l'occultation ambiante, qui coûte « en fonction du nombre de pixels »).
+Les ombres, elles, coûtent en fonction de ce qu'il y a à dessiner, c'est-à-dire de la scène :
+une résolution plus haute ne les change presque pas. Une partie des 5530 µs du reste grossirait
+aussi, parce que le remplissage des pixels est proportionnel à leur nombre. Mes mesures ne
+séparent pas ce remplissage du reste : le dire demande une quatrième mesure, à une autre
+résolution.

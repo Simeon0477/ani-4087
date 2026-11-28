@@ -1,0 +1,25 @@
+La moyenne :
+Un rapport qui ne donnerait que la moyenne aurait conclu que tout va bien : la moyenne vaut
+10650 µs, soit 450 µs sous le budget de 11100 µs, et la médiane (10050 µs) aussi. Mais
+HORS_BUDGET vaut 6 sur 24 images, soit 250 pour mille : une image sur quatre a dépassé le
+budget, et le maximum (14800 µs) le dépasse de 3700 µs, un tiers de plus. Dans un casque,
+chaque image hors budget est une reprojection, donc un artefact que quelqu'un voit. Le nombre
+d'images hors budget est le seul chiffre dans l'unité du problème, et la moyenne le cache.
+
+Réparties ou groupées :
+Elles sont groupées. Cinq des six images hors budget se suivent : la série va de l'image 15 à
+l'image 19 (SERIE 5 DEBUT 15), avec 12400, 13900, 14800, 12100 et 11600 µs. Le temps monte
+jusqu'à 14800 µs à l'image 17, puis redescend, et l'image 20 (10100 µs) est de nouveau dans le
+budget. La sixième est isolée : l'image 24, à 11200 µs, dépasse le budget de 100 µs seulement.
+Les dix-huit autres images restent entre 9700 et 10300 µs. L'histogramme le confirme : 9 images
+dans la classe 8000, 11 dans la classe 10000, 3 dans la classe 12000 et 1 dans la classe 14000.
+
+Une cause possible :
+Une montée puis une descente sur cinq images consécutives ressemble à une charge passagère : par
+exemple un événement de la scène qui apparaît puis disparaît, comme une explosion avec beaucoup
+de particules, ou beaucoup d'objets qui entrent dans le champ puis en sortent. Un blocage
+unique, comme le chargement d'une ressource, donnerait plutôt une seule image très longue. Ce
+n'est qu'une hypothèse : pour la vérifier, je compterais pour les images 15 à 19 le temps de la
+carte, celui du processeur et le nombre d'ordres. Un temps de carte qui monte désignerait les
+pixels et les effets, et un temps de processeur ou un nombre d'ordres qui monte désignerait la
+soumission.

@@ -1,0 +1,28 @@
+Première mesure :
+Dans vsync_active, la médiane du temps de la carte vaut 2100 µs et celle du processeur 2600 µs,
+alors que le budget est de 11111 µs : ni l'un ni l'autre n'est grand, et le verdict n'est pas
+CARTE ni PROCESSEUR. Pourtant l'intervalle entre deux images vaut 16666 µs, soit une cadence de
+60 images par seconde, et il dépasse le budget : le verdict est ATTENTE. Personne ne travaille
+pendant la plus grande partie de chaque image : il y reste environ 14 ms (16666 - 2600) où le
+programme attend. Une cadence plafonnée à 60 images par seconde, la fréquence d'un écran
+courant, trahit la synchronisation verticale : c'est elle qui fixe le rythme, pas le travail.
+
+Seconde mesure :
+Dans vsync_coupee, le travail est le même : 2100 µs pour la carte et 2600 µs pour le
+processeur, médianes identiques à la première série. Seul l'intervalle change : il tombe de
+16666 à 2750 µs, et la cadence passe de 60 à 363 images par seconde. Le verdict devient
+DANS_LE_BUDGET. Le programme n'était donc pas lent : c'est la synchronisation qui le faisait
+attendre. Sans elle, l'intervalle (2750 µs) suit le travail, et il se rapproche de la médiane
+du processeur (2600 µs). La troisième série, scene_lourde, est un vrai problème de carte : 9800 µs,
+deux fois ce temps dépasse le budget, d'où le verdict CARTE, avec une cadence de 86 images par
+seconde, et là une optimisation servirait.
+
+L'optimiseur pressé :
+En voyant la première série, un optimiseur pressé n'aurait regardé que la cadence : 60 images
+par seconde, trop peu pour un budget de 11111 µs, donc « le programme est lent ». Il aurait
+tenté de réduire le travail : moins de pixels, moins d'ombres, moins d'ordres. Rien n'aurait
+changé : le temps de la carte et celui du processeur sont déjà très inférieurs au budget, et
+l'intervalle de 16666 µs ne dépend pas d'eux, mais de la synchronisation verticale. Il aurait
+gagné quelques microsecondes de travail, sans voir la cadence bouger d'une image. On n'optimise
+pas un programme qui attend : il faut d'abord trouver ce qu'il attend, par exemple en coupant la
+synchronisation, comme dans la seconde mesure.
