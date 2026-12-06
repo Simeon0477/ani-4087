@@ -1,0 +1,27 @@
+Le moment d'arrêt :
+Le premier signe est le silence noté à 150 secondes : c'est lui qui fixe le moment d'arrêt
+(ARRET 150). La règle est de s'arrêter au premier signe, même si la personne dit que ça va :
+continuer n'est jamais une réussite. Dans mon journal, il restait encore 150 secondes d'essai
+(DE_TROP 150). Elles auraient comporté une nouvelle rotation de 60 secondes, de 170 à 230, un
+segment à risque très fort, et c'est justement pendant cette rotation que l'observateur note un
+second signe, la pâleur, à 190 secondes.
+
+La cause probable :
+Le silence arrive à 150 secondes, pendant un segment CONSTANTE, de 110 à 170 : un mouvement à
+risque faible. Ce n'est pas lui la cause. Avant l'arrêt, la personne a passé 50 secondes dans
+des segments à risque fort ou très fort (CONFLIT 50) : 15 secondes d'accélération, de 60 à 75,
+puis 35 secondes de rotation, de 75 à 110. Le signe apparaît 40 secondes après la fin de cette
+rotation. Le malaise s'accumule et se voit avec du retard : le moment où il se voit n'est pas
+celui de sa cause. La vitesse constante qui suit a seulement laissé le temps au malaise de se
+montrer. C'est une hypothèse tirée d'un seul essai, mais elle explique pourquoi un signe arrive
+pendant un mouvement peu risqué.
+
+Les trois questions :
+1. « Est-ce que ça va ? » : la personne répond oui par politesse ou par habitude, et la
+   réponse ne dit rien du moment ni de la cause.
+2. « Quelle note de 0 à 10 donnez-vous à votre confort ? » : une note globale, influencée par
+   la fin de l'essai. Elle dit combien, mais ni quand ni pourquoi.
+3. « À quel moment avez-vous senti pour la première fois que quelque chose n'allait pas, et que
+   se passait-il à l'écran ? » : c'est la seule réponse exploitable. Elle donne un instant que
+   je peux placer sur mes segments et comparer au premier signe noté par l'observateur : ici,
+   150 secondes, avec une cause à chercher dans les 50 secondes de conflit qui précèdent.

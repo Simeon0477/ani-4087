@@ -1,0 +1,29 @@
+Les classements :
+Les trois classements ne sont pas identiques (IDENTIQUES NON), et cette différence est le
+résultat de l'essai. Awa préfère le continu (8 contre 5 aux sauts). Bello et Chen classent les
+sauts premiers (9 et 8) et notent le continu 3 et 4. Aucune configuration n'est première chez
+tout le monde (PREMIER_PARTOUT AUCUNE) : chercher la configuration qui convient à tous, c'est
+chercher ce qui n'existe pas. C'est cohérent avec l'idée que les personnes peu sensibles
+préfèrent le mouvement continu et que les plus sensibles ne supportent que les sauts, mais trois
+personnes ne prouvent rien en général. Les moyennes cachent le désaccord : les sauts ont la
+meilleure moyenne (7,3), contre 6,3 pour le mélange et 5,0 pour le continu, et c'est pourtant la
+dernière configuration d'Awa.
+
+Le compromis :
+Le mélange est deuxième chez les trois (SECOND_PARTOUT melange). Il n'est le préféré de personne
+et le dernier de personne : sa moyenne, 6,3, est entre celle du continu et celle des sauts. Il
+convient moyennement à tout le monde, et pleinement à personne : Awa le note 6 alors que son
+préféré vaut 8, Bello le note 6 contre 9, et Chen 7 contre 8. Cela montre pourquoi on propose le
+choix plutôt qu'un seul comportement : le réglage qui limite les dégâts pour tous est un
+compromis que personne ne choisirait, et chacun est mieux servi par le sien.
+
+L'ordre des essais :
+Les lignes PASSAGE donnent 8,0 pour le premier essai, 5,6 pour le deuxième et 5,0 pour le
+troisième : les notes baissent avec le rang de passage. Ici, chaque configuration est essayée une
+fois en premier, une fois en deuxième et une fois en dernier (Awa : continu, mélange, sauts ;
+Bello : sauts, continu, mélange ; Chen : mélange, sauts, continu), donc la baisse ne vient pas
+d'une configuration en particulier. Elle vient probablement de la fatigue, qui s'accumule : la
+dernière configuration essayée part avec un handicap. Pour l'éviter, il faut faire varier l'ordre
+d'une personne à l'autre, comme ici, pour qu'aucune configuration ne passe toujours en dernier ;
+laisser une pause entre deux essais, jusqu'à la disparition de tout symptôme ; ne pas enchaîner
+trop d'essais le même jour ; et essayer avec plus de trois personnes avant de conclure.

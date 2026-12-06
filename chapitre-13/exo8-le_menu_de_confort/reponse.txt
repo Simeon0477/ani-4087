@@ -1,0 +1,37 @@
+Mes libellés :
+J'ai écrit quatre options, dans des mots de tous les jours, sans « téléportation », « crans »
+ni « vignettage ».
+
+1. Comment je me déplace
+   - Par bonds : je regarde l'endroit où je veux aller, j'appuie, et j'y arrive d'un coup,
+     sans glisser. C'est le plus reposant pour le corps.
+   - En marchant : j'avance doucement dans le décor, comme dans un jeu sur écran. Certaines
+     personnes ont mal au cœur.
+2. Comment je tourne
+   - Par petits à-coups : le décor tourne d'un coup, un petit morceau de tour à la fois.
+   - En douceur : le décor tourne sans s'arrêter tant que je pousse. Cela donne plus vite mal
+     au cœur. Je choisis aussi la taille d'un à-coup, de très petit à très grand.
+3. Les bords de ce que je vois
+   - Aucun, léger, moyen ou fort : quand j'avance, les bords de ma vue s'assombrissent
+     doucement, comme si je regardais dans un tunnel. Plus c'est fort, plus c'est reposant,
+     mais moins je vois autour de moi.
+4. La vitesse quand j'avance
+   - De lente à rapide : lente, je me promène ; rapide, je marche vite. Si j'ai facilement
+     mal au cœur, je choisis lente.
+
+Le lecteur :
+Pour savoir si mes libellés sont compris, je les fais lire sur une feuille à une personne qui
+n'a jamais mis de casque. Je ne lui explique rien : je lui demande de me dire, avec ses mots,
+ce que fait chacune des quatre options, et je note ses mots exacts et ses hésitations.
+[À COMPLÉTER APRÈS LE TEST : le prénom de la personne, ce qu'elle a compris pour chaque
+option, et le libellé que j'ai dû changer.]
+
+Pourquoi avant :
+Le confort est un réglage d'accessibilité. Celui qui en a besoin est déjà malade quand il
+cherche le menu : il a la tête qui tourne, l'écran lui paraît confus, et chercher un réglage
+dans la salle est le dernier geste qu'il peut faire. Le malaise s'accumule et se voit avec
+du retard : quand il apparaît, la cause est déjà passée. Il faut donc choisir avant d'entrer.
+Et ce qui manque prend le défaut le plus prudent. Dans mon exemple, le vignettage « intense »
+n'existe pas : il est refusé et garde le défaut modéré, et une vitesse de 6000 est refusée et
+garde 2500. Le déplacement par bonds, la rotation par à-coups de 30 degrés, l'accélération à
+aucune et le mouvement vertical à jamais sont les défauts qui rendent le moins malade.
