@@ -1,0 +1,29 @@
+Ce qu'on entend :
+Dans l'image 4, le visiteur a avancé de quatre mètres vers l'avant : le décalage de monde vaut
+(0, -4000), et il a dépassé la source, qui est maintenant à un mètre derrière lui (AVEC 1000).
+L'auditeur SANS, lui, reste au point de départ : il entend toujours la source à 3 mètres (SANS
+3000, puis 3001 à l'image 5), comme si le visiteur n'avait pas bougé. Le son ne se rapproche
+jamais, alors que le visiteur marche dans le décor. Les côtés sont même inversés : à l'image 5,
+la source est à gauche pour l'auditeur AVEC et à droite pour l'auditeur SANS, et à l'image 6 c'est
+l'inverse (AVEC DROITE, SANS GAUCHE). L'écart de distance atteint 2000 mm (ECART_MAX 2000).
+
+La correction :
+L'auditeur doit recevoir la même somme que la caméra : le décalage s'ajoute à la position de la
+tête, et il s'ajoute avant tout autre calcul. Dans mon programme, les lignes sont :
+
+    decalageX += mx;
+    decalageZ += mz;
+    const long long avecX = hx + decalageX;
+    const long long avecZ = hz + decalageZ;
+
+Dans l'application, c'est l'appel qui pose la position de l'auditeur à chaque image qui doit
+recevoir positionTete + decalageMonde, et non positionTete seule.
+
+Pourquoi personne ne le signale :
+Cette erreur ne produit ni plantage ni message, parce que la position donnée à l'auditeur est
+une position valide : le module audio reçoit des nombres corrects et calcule des gains corrects
+pour un auditeur qui serait resté au point de départ. Il ne sait pas où le visiteur devrait
+être, et rien ne compare le son à l'image. Le programme tourne, la salle s'affiche juste, et le
+son est cohérent avec un autre endroit. Seule une personne qui marche vers un son qui ne se
+rapproche pas s'en aperçoit : c'est une faute silencieuse, qui déplace le symptôme loin de la
+cause.

@@ -1,0 +1,29 @@
+La carte du lieu :
+Pour une carte qu'on consulte de temps en temps, je garderais l'ancrage au corps : le panneau
+est posé à hauteur de taille, devant soi, et il suit la position du visiteur mais pas son
+orientation. Mes résultats le montrent : à l'image 4, le visiteur a marché jusqu'en (1500, -500)
+et le panneau du corps est en (1500, -900), toujours à 40 cm devant sa position de départ.
+Il suffit de baisser les yeux pour le voir, et de relever la tête pour qu'il sorte de la vue sans
+disparaître du monde. Les autres ancrages conviennent moins : au monde, la carte reste en
+(0, -2000) et n'est vue que sur 2 images sur 4 ; à la tête, elle est vue sur 4 images sur 4,
+donc elle occupe le regard en permanence ; à la main, elle est vue sur 4 images sur 4 dans mon
+exemple, mais elle occupe une main. Ce serait mon second choix, car on consulte une carte comme
+une tablette.
+
+Le corps :
+À l'image 2, seule la tête a tourné d'un quart de tour : elle regarde maintenant vers -x. Le
+panneau ancré au corps n'a pas bougé : il est toujours en (0, -400), car il suit la position de
+la tête, jamais son lacet. Pour le visiteur, il est maintenant sur sa droite, à 90 degrés de son
+regard : mon programme le classe HORS. C'est ce qu'on veut : il ne fuit pas devant le regard
+quand on tourne la tête, il reste à sa place à côté du corps, et il suffit de se retourner pour
+le retrouver. Un panneau qui suivrait aussi l'orientation de la tête resterait collé devant
+les yeux.
+
+La tête :
+Le panneau ancré à la tête est VU sur les quatre images (VU TETE 4) : son décalage de
+(300, -1000) tourne avec la tête, donc il est toujours à 1000 mm devant et 300 mm sur la droite,
+soit à environ 17 degrés à droite du centre du regard. Mais VU veut dire dans la vue, pas
+lisible. Quand on tourne la tête vers lui, il tourne aussi : on ne peut jamais l'amener au
+centre du regard. Pour le lire, il faut garder les yeux tournés de côté en permanence, ce
+qui fatigue, et il occupe le champ de vision sans qu'on puisse l'écarter. Une information
+qui suit la tête est une information qu'on ne peut pas regarder : elle fuit quand on la regarde.

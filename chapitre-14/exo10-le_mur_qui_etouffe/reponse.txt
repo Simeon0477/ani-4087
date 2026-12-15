@@ -1,0 +1,25 @@
+Un rayon :
+Avec un seul rayon, le volume saute entre les positions 3 et 4 : à la position 3 (-150, 300), le
+rayon est bloqué, le volume vaut 300 et la coupure 100 (en millièmes) ; à la position 4
+(-100, 300), le rayon passe par la porte, et le volume vaut 1000 et la coupure 1000. Le saut
+est de 700 millièmes pour 50 cm de marche (SAUT_MAX UN 700) : on passe d'un son étouffé à un
+son net d'un seul coup. C'est faux, parce qu'à la position 3 on entend déjà la source par la
+porte : la porte fait 80 cm de large, et une partie de la source est visible. Un seul rayon ne
+sait dire que tout ou rien, et le son saute quand on passe derrière un mur.
+
+La porte ouverte :
+À la position 3, le premier rayon, celui qui va vers la source, est bloqué (UN 1) : il touche le
+mur à gauche de la porte. Mais deux rayons sur trois passent par la porte : TROIS 1, un seul
+rayon bloqué. Le volume vaut alors 767 et la coupure 700 : on entend encore beaucoup, parce
+que la porte ouverte laisse passer deux rayons sur trois. Trois rayons ne rendent pas la
+transition continue : ils la rendent acceptable, en quatre paliers (volumes 1000, 767, 533 et
+300). Le plus grand saut est de 467, quand deux rayons changent d'un coup entre les positions
+2 et 3, contre 700 pour un seul rayon.
+
+Loin ou caché :
+Un son lointain est seulement plus faible : son volume baisse avec la distance. Un son caché
+derrière un mur change aussi de timbre : il devient sourd, parce que les aigus sont plus
+atténués que les graves. Si le module ne baissait que le volume, une source cachée derrière un
+mur ressemblerait à une source lointaine, et l'oreille ne saurait pas distinguer « loin » de
+« caché ». Le module coupe donc aussi les aigus : à occlusion pleine, le volume baisse de 70 %
+et la fréquence de coupure du passe-bas de 90 %, d'où mes valeurs 300 et 100.
