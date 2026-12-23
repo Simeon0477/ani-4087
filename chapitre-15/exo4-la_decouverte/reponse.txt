@@ -1,0 +1,24 @@
+Le silence :
+Personne n'annonce son départ. Un hôte qu'on débranche, ou dont le programme plante, cesse
+simplement d'émettre : il n'a aucun moyen d'envoyer un message de départ. La seule preuve qu'un
+hôte est présent est qu'il continue de parler. On le retire donc par son âge : quand la dernière
+balise reçue date de plus de T, on considère qu'il est parti. Dans mon résultat, B02 est retiré
+à 4500 ms sans qu'il ait rien dit : on le retire parce qu'il s'est tu.
+
+Le délai :
+La dernière balise de B02 date de 1400 ms. Il est retiré à 4500 ms : il a mis 3100 ms à
+disparaître, soit 100 ms de plus que T = 3000. Cela s'explique de deux façons. D'abord, le retrait
+exige un âge strictement plus grand que T : à 3000 ms pile, l'hôte est encore là. Ensuite, le
+retrait ne se voit qu'au passage suivant : je ne retire les hôtes silencieux qu'avant de traiter
+un événement. À 4400 ms, la liste a trouvé B02 à l'âge exact de 3000 ms : il était encore affiché,
+alors qu'il se taisait depuis trois secondes. Le premier événement suivant est à 4500 ms, et
+B02 a alors 3100 ms : PARTI. Un hôte parti reste affiché jusqu'à ce passage.
+
+Le diagnostic :
+Si aucun hôte n'apparaît, j'essaie d'abord de me connecter par l'adresse directe d'un hôte que je
+connais, sans passer par la découverte. Si cela marche, le réseau et l'hôte sont bons : la faute
+vient de la découverte elle-même, par exemple des balises diffusées qu'un pare-feu, un routeur ou
+une isolation du Wi-Fi bloque. Si cela échoue aussi, la faute vient du réseau, du pare-feu ou du
+port, et mon code n'est pas en cause pour l'instant. Je ne soupçonne mon code qu'ensuite : le port
+d'écoute, le filtre sur mon propre identifiant, ou un délai T trop petit, qui retire les hôtes
+avant même de les afficher.

@@ -1,0 +1,22 @@
+Avec la borne :
+Le dernier paquet date de 50 ms, et la personne marche à 1,2 mm par milliseconde. Pendant les
+100 premières millisecondes de silence, mon partenaire la voit continuer de glisser : de 60 mm à
+120 mm à 100 ms, puis 180 mm à 150 ms. À partir de là, la borne arrête l'extrapolation : de 150 à
+1000 ms, elle reste figée à 180 mm, soit 120 mm de plus que sa dernière position connue. À 1100 ms,
+le silence (1050 ms) dépasse le délai de 1000 ms : la personne disparaît (ABSENT) et le reste
+jusqu'à 2000 ms. Jamais elle n'est dehors : DEHORS AVEC 0.
+
+Sans la borne :
+La personne glisse sans fin à la même vitesse : 1200 mm à 1000 ms, 1920 mm à 1600 ms. Elle atteint
+le mur de la salle (2000 mm) vers 1667 ms, quand le silence vaut environ 1617 ms (60 + 1,2 × 1617
+≈ 2000). À 1700 ms, elle est à 2040 mm, dehors, et à 2000 ms elle est à 2400 mm, 40 cm au-delà du
+mur : elle traverse les murs. C'est ce que compte DEHORS SANS 2, pour les instants 1700 et 2000.
+
+Plausible :
+Une tête arrêtée est acceptable, parce qu'une personne s'arrête : c'est un état que mon partenaire a
+déjà vu. Une tête qui glisse à vitesse constante pendant des secondes, jusque dans un mur, n'est
+pas un état possible : la vitesse mesurée était celle d'un instant, pas d'une trajectoire. La borne
+limite l'erreur : la tête ne s'éloigne pas de plus de 100 ms de mouvement, soit 120 mm ici. Et on
+finit par la retirer, parce qu'après plus d'une seconde sans nouvelle, une tête figée affirmerait
+une présence que rien ne prouve : un silence aussi long veut dire que la personne est partie ou que
+le réseau est coupé, et on ne dessine plus rien.

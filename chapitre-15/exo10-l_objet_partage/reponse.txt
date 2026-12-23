@@ -1,0 +1,22 @@
+La course :
+Les deux personnes saisissent l'objet à l'instant 0, mais la personne 1 obtient l'objet. Son
+message arrive chez l'hôte à 5 ms (0 + 5), celui de la personne 2 à 30 ms (0 + 30). L'hôte traite
+les messages dans l'ordre d'arrivée : il accorde l'objet à la 1 à 5 ms et refuse la 2 à 30 ms.
+La course est gagnée par la latence, pas par celui qui a saisi le premier : ils ont saisi au même
+instant, et le plus proche de l'hôte gagne.
+
+L'arbitre :
+Si chacun décidait seul, dès sa saisie, sans attendre l'hôte, les deux personnes croiraient
+avoir l'objet à l'instant 0 : il y aurait deux propriétaires à la fois. Chacune verrait l'objet
+suivre sa main, et personne ne saurait lequel est le vrai. Quand les messages se croiseraient,
+chacun recevrait la saisie de l'autre dans un ordre différent, et ils ne seraient plus d'accord sur
+qui tient l'objet. Avec un seul arbitre, il n'y a qu'une vérité : celle de l'hôte, qui tranche
+dans l'ordre où les demandes lui arrivent.
+
+L'injustice :
+À 200 ms, la personne 2 lâche l'objet et la personne 1 demande à le prendre. Mais le lâcher de
+la 2 met 30 ms à arriver, jusqu'à 230 ms, alors que la demande de la 1 met 5 ms et arrive à
+205 ms. L'hôte voit donc la demande avant le lâcher : pour lui, l'objet est encore à la personne 2,
+et il refuse (205 1 PRENDRE REFUSE). La personne 1 n'a rien fait de mal : elle a envoyé sa demande
+au moment où l'objet était libre, mais le lâcher était encore en route. Elle doit réessayer : sa
+demande de 240 ms arrive à 245 ms, après le lâcher, et elle est acceptée.
