@@ -1,7 +1,0 @@
-lib/arm64-v8a/libMaSalle.so 9437184 REFAIRE_EN_RELEASE
-assets/textures/mur.png 16777216 REDUIRE 16
-assets/textures/sol.png 1048576 NECESSAIRE
-assets/sons/pas.wav 524288 A_JUSTIFIER
-TOTAL 27789312
-GAIN 15728640
-APRES 12060672

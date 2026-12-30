@@ -1,7 +1,0 @@
-1 STABLE ABSENT REUTILISE chaise
-1 mur_nord
-2 mur_sud
-4 chaise
-5 lampe
-PROCHAIN 6
-ERREURS 1
