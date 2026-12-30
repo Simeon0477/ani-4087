@@ -1,0 +1,6 @@
+portable D:/cours/MaSalle 4
+portable D:/cours/MaSalle/cles/ma-cle.jks
+portable C:/Users/moi/cles/ma-cle.jks
+cle_usb F:/ma-cle.jks
+portable C:/Users/moi/cles/copie.jks
+portable C:/Users/moi/cles/mdp.txt

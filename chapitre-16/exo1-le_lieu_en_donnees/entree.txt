@@ -1,0 +1,9 @@
+8
+AJOUT mur_nord
+AJOUT mur_sud
+AJOUT table
+GARDE table
+SUPPR table
+AJOUT chaise
+RETROUVE 1
+AJOUT lampe

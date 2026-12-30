@@ -1,0 +1,9 @@
+lieu salle 1 9
+element 1 cube 0 1.25 -2 0 0 0 1 4 2.5 0.1
+element 2 cube 0 1.25 2 0 0 0 1 4 0 0.1
+element 3 plan 0 0 0 0 0.6 0 0.9 4 1 4
+element 4 cube 2 1.25 0 0 0 0 1 0.1 2.5
+element 5 cone 0 0.5 0 0 0 0 1 1 1 1
+element 3 sphere 1 1 1 0 0 0 1 0.5 0.5 0.5
+element 6 cube 1 0.4 1 0 0 0 0 1 0.8 0.6
+element 12 sphere -1 1.1 0.5 0 0.7071 0 0.7071 0.3 0.3 0.3

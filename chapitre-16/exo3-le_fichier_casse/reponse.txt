@@ -1,0 +1,24 @@
+La taille nulle :
+Mon chargeur ignore la ligne (3 IGNOREE TAILLE) : l'élément 2, dont la hauteur vaut 0, n'est pas
+chargé, et le reste du fichier l'est. Je ne refuse pas tout le fichier pour une seule ligne fausse,
+ce qui ferait perdre les bons éléments. Je ne la corrige pas non plus : je ne peux pas deviner la
+hauteur voulue. La charger en silence donnerait un élément invisible que personne ne comprendrait,
+et dont on chercherait longtemps la cause dans le code. Avec le numéro de ligne et la raison, on
+ouvre le fichier et on trouve le défaut tout de suite.
+
+L'orientation :
+Mon chargeur traite deux cas différemment. À la ligne 4, le quaternion (0, 0.6, 0, 0.9) n'est pas
+de longueur 1 mais il indique bien une direction : je le corrige en divisant ses quatre composantes
+par sa longueur, et je l'écris (4 CORRIGEE 0.0000 0.5547 0.0000 0.8321). À la ligne 8, les quatre
+composantes sont nulles : la longueur est nulle, il n'y a aucune direction à retrouver, et diviser
+par zéro serait absurde. La ligne est ignorée (8 IGNOREE ORIENTATION). Corriger ce qui se corrige
+sans rien inventer garde le mur, mais le dire compte : un fichier corrigé en silence resterait faux
+sur le disque, et personne ne saurait qu'une orientation a été modifiée.
+
+La ligne tronquée :
+La ligne 5 n'a que 12 mots au lieu de 13 : mon chargeur l'ignore (5 IGNOREE TRONQUEE). Il ne
+complète pas la valeur manquante par zéro, car un zéro inventé décalerait les nombres suivants et
+donnerait un élément faux mais d'apparence normale. Il ne refuse pas non plus le fichier : les
+autres lignes sont bonnes. Charger en silence serait le pire : l'utilisateur verrait un lieu
+incomplet ou déformé sans savoir pourquoi. Le journal donne la ligne et la raison, l'application
+ne tombe pas, et on peut réparer le fichier.

@@ -1,0 +1,4 @@
+3
+Debug D:/cours/MaSalle AUCUNE NON 0 VERIFIER
+Release D:/cours/MaSalle D:\cours\MaSalle\cles\ma-cle.jks OUI 1 RFCT701YSSM device arm64-v8a VERIFIER
+Release D:/cours/MaSalle E:/coffre/ma-cle.jks NON 1 RFCT701YSSM device arm64-v8a POUR_DE_VRAI 0 0 1 0
